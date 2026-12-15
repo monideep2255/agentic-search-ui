@@ -2,7 +2,7 @@
 
 The current state a fresh session needs, and nothing else. `/phase-checkpoint` rewrites it in place at every session end and keeps it to about 4 KB. Earlier versions, and the setup steps for a new laptop, are in `docs/build/Handoff_history.md`.
 
-Last updated: 2026-10-30.
+Last updated: 2026-12-15.
 
 ## Table of contents
 
@@ -13,12 +13,14 @@ Last updated: 2026-10-30.
 
 ## What is live
 
-- Production: release `v0.3.2`'s code (merge `0e277d61`). No release since; the overnight work of 2026-10-22 and 2026-10-29 to 30 is on develop only.
-- Develop: merge `abea730d` (#320) and the documents since. Develop has no tracing, by design.
-- Overnight 2026-10-29 to 30, nine pull requests merged under the owner's approval before sleep (`DECISIONS.md`, 2026-10-29), each checked on deployed develop: #310 to #317 and #320.
+- Production: release `v0.3.2`'s code (merge `0e277d61`). No release since; the overnight work of 2026-10-22 and 2026-10-29 to 30, and the two merges of 2026-12-15, are on develop only.
+- Develop: merge `34baf07c` (#322) and the documents since. Develop has no tracing, by design.
+- 2026-12-15, two merges that change nothing a person using the product sees:
+  - #323 moves cross-spawn to 7.1.2 in the frontend lockfile, clearing three Windows-only advisories that turned gate 7 red.
+  - #322 renames the project's `/ship` skill to `/ship-gated`, since the CLI tooling's built-in `/ship` took the name.
 - CI passes every gate. Gate 6 still accepts the 13 filelock advisories until litellm accepts filelock 4.
 - Pull requests open, all drafts: #301 (card 139's note 3, to rework), #318 (card 146, parked for two owner calls), #319 (card 152, parked for a search design).
-- Branches: locally `develop` and those three; on GitHub `develop`, `production` and those three.
+- Branches: locally `develop` and those three; on GitHub `develop`, `production` and those three. Card 139's worktree folder is gone, so `git worktree list` shows it as prunable.
 - Nothing is being built.
 
 ## What awaits the product owner
@@ -42,6 +44,7 @@ How to start a session:
 1. Read this file.
 2. Run `git status --short` and `git worktree list`.
 3. Read `testing/Retest_product_owner.md` and the board's To do column.
+4. Before a local frontend build, run `npm ci` in `frontend/`: iCloud evicted most of `frontend/node_modules` (`LEARNINGS.md`, 2026-12-15).
 
 Overnight, follow `.claude/skills/overnight-development/SKILL.md`. At the end, run `/phase-checkpoint`, then `/ship-gated`.
 

@@ -276,12 +276,13 @@ What the Waiting on column means:
 The cutoff. It is updated at the end of every working session, so the next
 session starts here rather than reconstructing state.
 
-LAST UPDATED 2026-10-30, AT THE CHECKPOINT OF THE OVERNIGHT RUN OF 2026-10-29 TO 30. THE ONE THING TO KNOW:
+LAST UPDATED 2026-12-15, AT THE CHECKPOINT AFTER TWO MERGES OUTSIDE THE BOARD. THE ONE THING TO KNOW:
 
-- Nine pull requests merged into develop overnight, each behind green CI, a fresh verifier and, for answer or behaviour changes, a judge and an adversary: cards 121 (#310), 123 (#311), 136 part 3 (#313), 135 part 1 (#314), 135 parts 2 and 3 (#317), 119 (#312), 136 part 1 (#316), 142 (#315) and 149 (#320). Each is a row in `testing/Retest_product_owner.md`, checked on deployed develop
+- Nothing a person using the product sees changed on 2026-12-15: #323 moved cross-spawn to 7.1.2 in the frontend lockfile so gate 7 passes again, and #322 renamed the `/ship` skill to `/ship-gated`
+- Nine pull requests merged into develop on the night of 2026-10-29 to 30, each behind green CI, a fresh verifier and, for answer or behaviour changes, a judge and an adversary: cards 121 (#310), 123 (#311), 136 part 3 (#313), 135 part 1 (#314), 135 parts 2 and 3 (#317), 119 (#312), 136 part 1 (#316), 142 (#315) and 149 (#320). Each is a row in `testing/Retest_product_owner.md`, checked on deployed develop
 - Parked as open drafts with the findings written on them: card 146 (#318) and card 152 (#319); card 139's note 3 (#301) stays a draft
 - Diagnosed and held for your call: cards 147, 122, 124, 136 part 2; card 84's log reading recommends not building step 3b
-- Filed overnight from the reviews: cards 149 to 156; 149 is built
+- Filed that night from the reviews: cards 149 to 156; 149 is built
 - Still true: no production release since v0.3.2; develop has no tracing; git history is not rewritten
 
 `HANDOFF.md` says what to do next.
@@ -292,7 +293,7 @@ What is live on develop:
 - Card 98 (an empty guard reply asks the person to try again) is live with no query to type.
 - Develop's API carries `CLASSIFIER_PROVIDER=jev`, `SYSTEM_DAILY_CAP_USD=25`, `PER_QUERY_COST_CAP_USD=0.25` (set 2026-10-09 with the owner's yes) and its own `SYNTH_MODEL`, so a code default does not change develop's writer.
 - What each numbered phase delivered and what stays open: its ledger, `tracker/phase_N.M.md`; phase 8.7's is `tracker/phase_8.7.md`.
-- Production runs the same code as develop since 2026-10-18, with develop's settings; its crowd limits stay at 1000 guest runs and $25 a day (`DECISIONS.md`, 2026-10-18). The release job tags `production` and never pushes to it, and only the owner changes `develop` and `production`.
+- Production runs release v0.3.2's code, which was develop's on 2026-10-18, with develop's settings; its crowd limits stay at 1000 guest runs and $25 a day (`DECISIONS.md`, 2026-10-18). The release job tags `production` and never pushes to it, and only the owner changes `develop` and `production`.
 
 What awaits the product owner is under "What is waiting on the product owner" below.
 
@@ -557,7 +558,7 @@ board on 2026-09-24.
 ### How to start the next session
 
 1. Read `HANDOFF.md`, "The one next action" (the lead rewrites it at each checkpoint, so read the current one), then "Where we stopped" above, then the session tables under "Session history" below, newest first.
-2. Run `git status` and `git worktree list`. Local carries `develop` and the branches of the three open drafts, #301 (card 139), #318 (card 146) and #319 (card 152); GitHub carries `develop`, `production` and those three branches (`git ls-remote --heads origin`). Anything else is new since 2026-10-30 and `HANDOFF.md` names it.
+2. Run `git status` and `git worktree list`. Local carries `develop` and the branches of the three open drafts, #301 (card 139), #318 (card 146) and #319 (card 152); GitHub carries `develop`, `production` and those three branches (`git ls-remote --heads origin`). Card 139's worktree folder is gone, so `git worktree list` shows it as prunable. Anything else is new since 2026-12-15 and `HANDOFF.md` names it.
 3. Read "What is parked, and why" before picking anything up. OMIM is live WITH its title filter; the two ship together and neither is re-enabled or removed without the other.
 4. Retests: `testing/Retest_product_owner.md`.
    - Rows 1 to 9 are the cards merged overnight on 2026-10-29 to 30, newest first: 149, 142, 136 part 1, 119, 135 parts 2 and 3, 135 part 1, 136 part 3, 123 and 121. The team checked each on deployed develop at 1280 and 390 (card 142 in a terminal), in the reports each row names. Rows 10 to 17 are the cards merged overnight on 2026-10-22, checked the same way.
@@ -623,6 +624,14 @@ Moved word for word to the To do section of `testing/UI_fix_plan.md` on 2026-09-
 | 12.17 | A good question sometimes fails at the think step and shows a refusal | RAISED 2026-09-24 from the live runs. NOT STARTED, nobody on it | Seen twice in about forty live runs over 2026-09-23 and 2026-09-24: `Does coffee help make exercise more effective?` and `is there a trial recruiting for melanoma`, both at researcher depth, each failing with "the plan tier's response did not match the think classification schema". Neither question reaches 12.3's ask-back, which only reads one to three words, so tonight's work did not cause it. The reader sees a refusal for a question the product answers on every other run. Evidence: `testing/Developer/reports/2026-09-24_no_hardcoding/live_runs/` |
 
 ## Session history
+
+### 2026-12-15, in one table
+
+| Item | What happened | Where it stands |
+|---|---|---|
+| Dependency fix, #323 | cross-spawn 7.0.6 to 7.1.2 in the frontend lockfile, clearing three Windows-only advisories that turned gate 7 red; by your call, fixed before #322 merged | Merged; every CI gate passes, and develop's web and API deployed |
+| The `/ship` skill renamed `/ship-gated`, #322 | The CLI tooling's built-in `/ship` took the name; every skill, rule, document and test that named it follows, and the public-repository guard points at the scanner's new path | Merged after #323, on green CI |
+| Three lessons | Gate 7 turned red between runs on new advisories; the public-repository guard reads its config once per session; iCloud evicted most of the main checkout's `frontend/node_modules`, so a local build times out until `npm ci` | Rows in `LEARNINGS.md`, 2026-12-15 |
 
 ### The night of 2026-10-29 to 30, in one table
 

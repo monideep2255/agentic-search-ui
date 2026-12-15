@@ -1050,6 +1050,13 @@ This keeps the build stable while allowing continuous learning. Parked does not 
 
 ## Revision history
 
+2026-12-15, TWO MERGES OUTSIDE THE BOARD: THE SHIP SKILL RENAMED AND A FRONTEND AUDIT FIX, NOTHING CHANGED IN THE PRODUCT, NO RELEASE. The decisions: `DECISIONS.md`, rows dated 2026-12-15. The session table: `testing/UI_fixes_done.md`, Session history. What awaits the owner and the next action: `HANDOFF.md`.
+
+- Merged #323: cross-spawn 7.1.2 in the frontend lockfile, clearing three Windows-only advisories published after the last green run, which turned gate 7 red on every pull request. The owner chose to fix it before merging #322.
+- Merged #322: the project's `/ship` skill is renamed `/ship-gated`, because the CLI tooling's built-in `/ship` took the name; the public-repository guard's config follows the scanner's new path.
+- Three lessons in `LEARNINGS.md`: gate 7 turned red between runs on new advisories, the public-repository guard reads its config once per session, and iCloud evicted the main checkout's `frontend/node_modules`.
+- Next: unchanged, the owner's retests and the held calls; then the board's To do column in order.
+
 2026-10-30, THE UI FIX LOOP OVERNIGHT, 29 TO 30 OCTOBER: NINE PULL REQUESTS MERGED, TWO PARKED, NO RELEASE. The owner's calls before sleep and every call the lead made for them: `DECISIONS.md`, rows dated 2026-10-29 and 2026-10-30. The session table: `testing/UI_fixes_done.md`, Session history. What awaits the owner and the next action: `HANDOFF.md`.
 
 - Merged, each behind green CI and a fresh verifier, and checked on deployed develop: cards 121 (#310), 123 (#311), 136 part 3 (#313), 135 part 1 (#314), 135 parts 2 and 3 (#317), 119 (#312), 136 part 1 (#316), 142 (#315) and 149 (#320). Answer and behaviour changes also had a judge, an adversary and one fix round; card 149's fix-round status note was reverted after its verifier found it changed correct genes' status.
