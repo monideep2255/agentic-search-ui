@@ -20,6 +20,6 @@ Before acting, check which rules apply and whether something must be asked first
 | Good enough without the final pass | The exit checklist is the bar. |
 | Combine steps to save time | Combining loses the checks between them. |
 
-Applies to any skill with four or more steps or an exit checklist (`/ship`, `/release`, `/dev-standards`, `/precommit`, `/verify`, bossman-mode phases). Not to single-step tasks, or when the user says to skip a step. Full text, and how to extend the table: `.claude/rules-reference/anti-rationalization.md`.
+Applies to any skill with four or more steps or an exit checklist (`/ship-gated`, `/release`, `/dev-standards`, `/precommit`, `/verify`, bossman-mode phases). Not to single-step tasks, or when the user says to skip a step. Full text, and how to extend the table: `.claude/rules-reference/anti-rationalization.md`.
 
 The test: did I run every step in the skill, or did I skip one with a plausible excuse?

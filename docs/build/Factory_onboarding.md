@@ -180,7 +180,7 @@ The same commands CI runs. Paste each result line into the pull request.
 | A screen changed | `cd frontend && CI=1 npx playwright test e2e/<the specs you added or touched> e2e/accessibility.spec.ts`, with the main checkout's Python environment first on your PATH: `PATH="<main checkout>/venv/bin:$PATH"`. See the notes below the table |
 | Python changed | `PYTHONPATH=src bash .github/gates/gate01_compile_and_import.sh`, `bash .github/gates/gate02_import_order.sh`, `bash .github/gates/gate03_lint.sh` (ruff over the whole repository), `bash .github/gates/gate04_unit_suite.sh` (the whole suite, no path), then `bash .github/gates/gate04b_no_unsanctioned_skips.sh`, all with the same PATH. Six tests need a local Postgres and may fail on a machine without one (three in `adapters/graphql/test_no_cost_channel.py`, three in `core/test_think_retry.py`); name them in the pull request, never hide them |
 | Any markdown changed | `git add` your report first, then `python3 tracker/check_doc_drift.py --check`. It reads only files git tracks |
-| Always, last before pushing | `python3 .claude/skills/ship/scripts/check_public_leaks.py --base origin/develop`. A secret or private-value finding blocks the push |
+| Always, last before pushing | `python3 .claude/skills/ship-gated/scripts/check_public_leaks.py --base origin/develop`. A secret or private-value finding blocks the push |
 
 Notes on the end-to-end run:
 

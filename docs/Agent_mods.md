@@ -35,7 +35,7 @@ Fifteen mods: seven shared with the other agentic search repositories, and eight
 | mod-context-budget | Reads the standing context at session start (instruction files, skills listing, agents, MCP tools) and compares it with a recorded budget of 19,700 tokens. Costs no standing tokens | Auto, and `/context-budget` | Nothing | Toasts and sets the status line when over budget. `/context-budget` lists every instruction file with its tokens. Budget and method: [Context_budget.md](Context_budget.md) |
 | mod-context-weather | Shows context fullness as a weather band above the prompt, with a sparkline, last-turn change, and cache warmth. Nudges you to compact when you step away while the cache is warm | Auto, and `/precompact` | Nothing | Cache window is 5 minutes here, and the nudge fires after 4 idle minutes above 60,000 tokens |
 | mod-help | Lists the installed mods, warns when an unknown plugin auto-loads from `.claude/skills`, and reminds you once a day | `/mods` or `/mods <mod-name>` | Nothing | Points at this guide |
-| mod-public-repo-guard | Guards `git commit` and `git push` in the public repositories | Auto, and asks Proceed or Cancel before a push to `develop` | Skipped hooks (`--no-verify`, `-n`), force pushes, `--all` and `--mirror`, pushes to `production` or `main`, and any commit or push when the leak scanner fails or is missing | The leak scanner is the one under `.claude/skills/ship/scripts/`. A push to `develop` is allowed only after you confirm |
+| mod-public-repo-guard | Guards `git commit` and `git push` in the public repositories | Auto, and asks Proceed or Cancel before a push to `develop` | Skipped hooks (`--no-verify`, `-n`), force pushes, `--all` and `--mirror`, pushes to `production` or `main`, and any commit or push when the leak scanner fails or is missing | The leak scanner is the one under `.claude/skills/ship-gated/scripts/`. A push to `develop` is allowed only after you confirm |
 | mod-replay-theater | Records the file edits of each turn and steps through them one diff at a time in a pane | Auto hint after a turn with edits, or `/replay` | Nothing | Keeps the last 100 steps and 200 diff lines per step |
 | mod-secrets-scan | Denies tool calls that carry secret-shaped text, and toasts when a tool result shows one | Auto | Bash, Edit, Write, and NotebookEdit calls holding a key, token, or private key header, in any file type | Read and WebFetch results only toast. No extra patterns or allowed paths are set here |
 
@@ -80,7 +80,7 @@ Shell hooks in `.claude/settings.json` that each guard complements:
 |-----|--------------------------------------|
 | mod-blast-radius | `block-bash-delete.sh` and the deny list for `rm`, `rmdir`, `sudo`, `dd`, and similar commands |
 | mod-secrets-scan | `scan-write-secrets.sh` on Edit and Write, `scan-secrets.sh` on Bash, and `block-sensitive-read.sh` on Read |
-| mod-public-repo-guard | The leak scan in `/ship`, the pre-commit and commit-message hooks, and the branch protection on `develop` and `production` |
+| mod-public-repo-guard | The leak scan in `/ship-gated`, the pre-commit and commit-message hooks, and the branch protection on `develop` and `production` |
 | mod-unescaped-output | The production standards rule and the CI gates |
 
 ## Known limits

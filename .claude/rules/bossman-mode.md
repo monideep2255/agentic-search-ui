@@ -19,6 +19,6 @@ Preserved regardless:
 - Git workflow: a branch and a pull request for every numbered phase and for dial position three, clean commits, no co-author lines.
 - Parallel builders, and doing the whole job.
 - The v1 scope boundary.
-- The skill chain at the end of a change: the judge, adversary and one fix-and-verify round where the dial runs them, then `precommit`, `ship`, and the product review of develop.
+- The skill chain at the end of a change: the judge, adversary and one fix-and-verify round where the dial runs them, then `precommit`, `ship-gated`, and the product review of develop.
 
 Every phase runs inside 8 hours and 8 agent dispatches, with at most two review rounds, the golden run blocking any answer-path change, and work ordered by what a person sees first.

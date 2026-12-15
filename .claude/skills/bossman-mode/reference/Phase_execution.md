@@ -263,7 +263,7 @@ Two rules govern context across the team:
 Run the phase-end chain in full, in order. These grade whether the work is allowed to ship, which is a different question from the judge's, so do not treat them as optional because the judge passed.
 
 1. `precommit`: compile check, tests, lint, git status.
-2. `ship`: the CI gates run locally (ruff over the whole repository, isort, the unit suite when Python changed, `npm run build` when the frontend changed, the doc drift check), the docs sync, the commit, the push of the phase branch and the pull request.
+2. `ship-gated`: the CI gates run locally (ruff over the whole repository, isort, the unit suite when Python changed, `npm run build` when the frontend changed, the doc drift check), the docs sync, the commit, the push of the phase branch and the pull request.
 3. `task-tracker --close`: record the evidence on each ticket in the ledger and leave each at `in-review`. The board is frozen, so nothing is rendered.
 
 The chain lists only gates a ledger records as run, each with its result line pasted at the checkpoint. Four skills that used to sit in it stay available to invoke by name whenever their ritual is wanted, and none is assumed:

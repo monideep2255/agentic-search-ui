@@ -106,4 +106,4 @@ Say exactly which files were touched, which lines changed, and why. Mention Tier
 4. Skills table in `.claude/README.md`: one row per skill, short description, invocation trigger. `CLAUDE.md` keeps only the pointer.
 5. Do not add documentation for System 1/2 ETL code. Scope is System 3 only.
 6. Never delete DECISIONS.md rows. Only append.
-7. Never commit or push. Report the edits; /ship's git-sync step commits them.
+7. Never commit or push. Report the edits; /ship-gated's git-sync step commits them.

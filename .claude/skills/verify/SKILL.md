@@ -59,7 +59,7 @@ flowchart LR
 | When | Target | How it is chosen |
 |------|--------|------------------|
 | On a branch, before the merge | The local stack | The change is not deployed anywhere yet, so local is the only place it exists |
-| After the merge, once `/ship` has confirmed the deploy | Deployed develop | The owner retests there, so that is what gets proved |
+| After the merge, once `/ship-gated` has confirmed the deploy | Deployed develop | The owner retests there, so that is what gets proved |
 
 The URLs are not written here. The script reads them from their one source:
 
@@ -231,8 +231,8 @@ venv/bin/python <scratch>/develop_$C/.claude/skills/verify/scripts/check_facts.p
 - If the export has no `check_facts.py`, Python refuses to open it. The merge did not land the checker, and nothing else is run in its place.
 
 2. Confirm the deployed version is that commit. `/health` cannot say: its response model, `HealthResponse` in `adapters/web_sse/app.py`, carries `status` and `app_env` only, and the web bundle carries no commit either.
-   - The API service: read its latest deployment the way `/ship` does, which must show SUCCESS and the commit `git rev-parse origin/develop` names.
-   - The web service: `/ship` does not read it. Read its latest deployment the same way from the deployment platform, or write a GAP line for it.
+   - The API service: read its latest deployment the way `/ship-gated` does, which must show SUCCESS and the commit `git rev-parse origin/develop` names.
+   - The web service: `/ship-gated` does not read it. Read its latest deployment the same way from the deployment platform, or write a GAP line for it.
    - Write each commit, and where it was read, in the report's target line.
 3. If a deploy record cannot be read, write a GAP line, "deployed commit unknown for <service>, /health reports none". The facts are then proven for the merged code, not for what develop serves. This GAP line is written by the model, not printed by the facts check, so it names the gap without failing the verdict (The report, item 7).
 

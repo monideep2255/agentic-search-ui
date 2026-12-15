@@ -1,6 +1,6 @@
-"""Run the /ship public-leak scan the way /ship does, against throwaway repositories.
+"""Run the /ship-gated public-leak scan the way /ship-gated does, against throwaway repositories.
 
-`.claude/skills/ship/scripts/check_public_leaks.py` scans what a push would
+`.claude/skills/ship-gated/scripts/check_public_leaks.py` scans what a push would
 publish: every commit in `<base>..HEAD` one at a time (added lines, new file
 names, message, author and committer email), the staged and unstaged diff, and
 every untracked file. It exits 1 on a finding, 2 when it could not run, and 0
@@ -55,7 +55,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 SCRIPT = Path(
     os.environ.get(
         "CHECK_PUBLIC_LEAKS_SCRIPT",
-        REPO_ROOT / ".claude" / "skills" / "ship" / "scripts" / "check_public_leaks.py",
+        REPO_ROOT / ".claude" / "skills" / "ship-gated" / "scripts" / "check_public_leaks.py",
     )
 )
 
@@ -976,7 +976,7 @@ def test_default_base_is_origin_develop(tmp_path: Path) -> None:
 
 
 def test_every_subprocess_call_has_a_timeout() -> None:
-    """J01: a git lock or a credential prompt must not hang /ship."""
+    """J01: a git lock or a credential prompt must not hang /ship-gated."""
     tree = ast.parse(SCRIPT.read_text())
     calls = [
         node

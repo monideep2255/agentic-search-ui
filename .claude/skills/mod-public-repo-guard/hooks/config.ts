@@ -17,7 +17,7 @@ export const config: { publicRemotes: Record<string, RemotePolicy> } = {
       confirmBranches: [],
     },
     'monideep2255/agentic-search-ui': {
-      leakScanner: '.claude/skills/ship/scripts/check_public_leaks.py',
+      leakScanner: '.claude/skills/ship-gated/scripts/check_public_leaks.py',
       deniedBranches: ['production', 'main'],
       confirmBranches: ['develop'],
     },

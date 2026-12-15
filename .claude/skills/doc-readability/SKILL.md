@@ -137,7 +137,7 @@ On FAIL, fix the specific issue and dispatch a new auditor with fresh context. N
 
 ### Step 13: close the run
 
-Append the run row to `tracker/doc_readability_runs.md`. Run `python tracker/check_doc_drift.py --check` and confirm it exits 0. Present the diff summary and the additions manifest. Do not commit; hand off to `/ship`.
+Append the run row to `tracker/doc_readability_runs.md`. Run `python tracker/check_doc_drift.py --check` and confirm it exits 0. Present the diff summary and the additions manifest. Do not commit; hand off to `/ship-gated`.
 
 ## Steps, author mode
 
@@ -171,7 +171,7 @@ Run `check_style.py <path>` and confirm it exits 0. Then state out loud, in the 
 
 ### Step A8: dispatch the auditor and close the run
 
-Dispatch the `doc-auditor` sub-agent, told explicitly that it is grading an authored document with no before version, so it checks internal coherence and source-traceability of claims rather than before-after preservation. Same fresh-context rule as Step 12: no script output, no outline, no source-collection notes, no prior verdict. On FAIL, fix and redispatch fresh, capped at two rounds then ask the owner. Append the run row to `tracker/doc_readability_runs.md`, run `python tracker/check_doc_drift.py --check`, confirm exit 0, and report. Do not commit; hand off to `/ship`.
+Dispatch the `doc-auditor` sub-agent, told explicitly that it is grading an authored document with no before version, so it checks internal coherence and source-traceability of claims rather than before-after preservation. Same fresh-context rule as Step 12: no script output, no outline, no source-collection notes, no prior verdict. On FAIL, fix and redispatch fresh, capped at two rounds then ask the owner. Append the run row to `tracker/doc_readability_runs.md`, run `python tracker/check_doc_drift.py --check`, confirm exit 0, and report. Do not commit; hand off to `/ship-gated`.
 
 ## What the two scripts cover, and what they do not
 
@@ -213,7 +213,7 @@ Deny:
 - Optimize mode never introduces a new claim, number, date, path, or fact; only structure changes.
 - Author mode never drafts from model memory alone; every claim traces to named source material.
 - Follow `writing-style.md` in full: no em dashes, sentence case headings, no bold, "Label: detail" bullets, no prose walls, current table of contents.
-- Do not commit or push. Hand off to `/ship`.
+- Do not commit or push. Hand off to `/ship-gated`.
 - If a required input is missing (mode, path, source material, audience), ask before writing.
 
 ## Exit checklist
@@ -234,4 +234,4 @@ Before declaring the run done, verify:
 
 ## Output
 
-Report: which mode ran, the target path, the before-and-after style gate results, the preservation gate result (optimize mode) or the stated non-applicability (author mode), the additions manifest, the auditor's final verdict and how many rounds it took, and the new `tracker/doc_readability_runs.md` row. Suggest running `/ship` next to commit and push.
+Report: which mode ran, the target path, the before-and-after style gate results, the preservation gate result (optimize mode) or the stated non-applicability (author mode), the additions manifest, the auditor's final verdict and how many rounds it took, and the new `tracker/doc_readability_runs.md` row. Suggest running `/ship-gated` next to commit and push.
