@@ -91,7 +91,7 @@ The job is part of the security layer, so each item is a separate yes or no. Eac
 
 1. A scheduled job in the Mac's user launch agents folder, outside the repository, running the script hourly while the Mac is awake.
 2. The script, committed under `.claude/skills/factory-loop/` through its own pull request, since it sits under `.claude/`.
-3. The lead's review run in print mode with an allowed-tools list instead of permission prompts: reading files; `git` without push to `develop` or `production` and without force; `gh pr` list, view, diff, checks, review and merge, the merge limited by the script to `factory/...` heads; the test, lint and build commands of `/ship` Step 0; its own reviewer agents. No permission bypass flag.
+3. The lead's review run in print mode with an allowed-tools list instead of permission prompts: reading files; `git` without push to `develop` or `production` and without force; `gh pr` list, view, diff, checks, review and merge, the merge limited by the script to `factory/...` heads; the test, lint and build commands of `/ship-gated` Step 0; its own reviewer agents. No permission bypass flag.
 4. Factory run headless at `droid exec --auto medium`, which can edit, test and commit but cannot push or reach GitHub.
 5. Factory's key, `FACTORY_API_KEY`, kept in the Mac's keychain and read by the script at run time, never written to the repository, a log or a prompt.
 6. The job pushes `factory/...` branches itself, and only those.

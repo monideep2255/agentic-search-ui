@@ -42,7 +42,7 @@ Three files sit at the top level on purpose:
 - `UI_fixes_done.md`
 - `Test_queries_and_workflows.md`
 
-The two skills that close a session, `/phase-checkpoint` and `/ship`, write them by these paths. Code comments and tests point at them by these paths too. So moving them buys nothing a line in this file does not.
+The two skills that close a session, `/phase-checkpoint` and `/ship-gated`, write them by these paths. Code comments and tests point at them by these paths too. So moving them buys nothing a line in this file does not.
 
 Where new material goes:
 

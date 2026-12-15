@@ -9,7 +9,7 @@ has its named sections. Neither compares one document with another. On
 2026-10-06 cards 44 and 47 sat in the board's To do after they had merged,
 and nothing noticed. The product owner, that day: "Documentation is the
 foundation for success." This script is the cross-document check. It runs at
-every `/phase-checkpoint` and before every push in `/ship`, and a finding
+every `/phase-checkpoint` and before every push in `/ship-gated`, and a finding
 blocks the push. CI does not run it (the owner's choice, 2026-10-06).
 
 WHAT IT PROVES, ONE NAMED RULE EACH

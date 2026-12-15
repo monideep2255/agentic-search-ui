@@ -11,7 +11,7 @@ The registry of every document a session-closing skill keeps current. One row pe
 
 `python3 tracker/check_living_docs.py --shape` reads the same rows and proves every named anchor still exists in its document. A red `--shape` is not an instruction to put the section back. It means the document changed shape and this registry has not caught up, which is exactly the case the decision guard in `/phase-checkpoint` exists for.
 
-`python3 tracker/check_doc_sync.py` compares the documents with each other: a card sits in one place only, each retest row names a real query, every card the board plan, the Factory brief and `HANDOFF.md` name is on a list, Factory's cards are not already built, the handoff's develop commit is in history, and every path in the Document column below exists. `/phase-checkpoint` runs it before its final step and `/ship` runs it before the push, and a finding blocks both (the product owner, 2026-10-06).
+`python3 tracker/check_doc_sync.py` compares the documents with each other: a card sits in one place only, each retest row names a real query, every card the board plan, the Factory brief and `HANDOFF.md` name is on a list, Factory's cards are not already built, the handoff's develop commit is in history, and every path in the Document column below exists. `/phase-checkpoint` runs it before its final step and `/ship-gated` runs it before the push, and a finding blocks both (the product owner, 2026-10-06).
 
 Nothing here requires a document to carry today's date:
 

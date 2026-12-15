@@ -54,7 +54,7 @@ Skip this gate for a docs-only or config-only change where no application code s
 
 ## Step 5: ship
 
-Invoke `.claude/skills/ship/SKILL.md`:
+Invoke `.claude/skills/ship-gated/SKILL.md`:
 
 1. Run `docs-sync` if any architecture, schema, or agent behavior changed.
 2. `git add` only the files you intend to ship (no `git add -A`).

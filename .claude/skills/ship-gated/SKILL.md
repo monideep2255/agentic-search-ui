@@ -1,9 +1,11 @@
 ---
-name: ship
-description: Run CI gates locally, scan the push for secrets, sync the canonical documents, commit, push to develop or a branch by risk position, and confirm the deploy. Use when ending a work block or after a milestone.
+name: ship-gated
+description: Run CI gates locally, scan the push for secrets, sync the canonical documents, commit, push to develop or a branch by risk position, and confirm the deploy. Use when ending a work block or after a milestone, or on /ship-gated. Not the built-in /ship, which opens a pull request and watches it until it merges.
 ---
 
-# /ship - gates, docs-sync, git-sync, then worktree cleanup
+# /ship-gated - gates, docs-sync, git-sync, then worktree cleanup
+
+Renamed from `/ship` on 2026-11-23. The CLI tooling's built-in `/ship` took that name; it opens a pull request and watches it, while this skill runs the local gates first and pushes by the risk dial.
 
 A single ritual to end a work block: run the local gates, bring docs in line with code, commit and push, then clear away any worktrees and branches that background agents left behind. The gates run directly; the docs-sync and git-sync steps delegate to an agent each; the worktree step is done directly, because it deletes things and the check that makes deletion safe is three commands.
 
@@ -42,7 +44,7 @@ A chain like `pytest ... | tail -3 && git commit` reports `tail`'s exit code, no
 - `npm run build` in `frontend/`: whenever any file under `frontend/` changed. Railway's own build is what fails silently otherwise, and this is the only local check that would catch it first.
 - `python3 tracker/check_doc_drift.py --check`: always. It checks document structure (tables of contents, the two append-only tables, where a blank line inside either or a dated row outside either fails, phase and pull request references), compares no count and runs no tests, so it takes seconds. A fact it could not compute is a failure line naming why, never an "ok".
 - `python3 tracker/check_doc_sync.py`: always. It compares the key documents with each other (a card in one place only, each retest row naming a real query, every card the board plan, the Factory brief and `HANDOFF.md` name on a list, Factory's cards not already built, the handoff's develop commit in history, every registered path on disk, and every done row that says "awaiting your retest" having its row in `testing/Retest_product_owner.md`) and takes well under a second. Exit 1 is a disagreement and blocks the push: fix the document it names, as `/phase-checkpoint` Step 6b does. Exit 2 is that it could not run, which is never a pass.
-- `python3 .claude/skills/ship/scripts/check_public_leaks.py`: always, and last, because it is the final check before anything is pushed. It fetches the base, then scans every outgoing commit, the working tree and untracked files for a secret or a private value (see the subsection below). Exit 0 is clean; 1 is a finding, a file too large to scan, or a machine without the private-name check; 2 is that it could not run, which is never a pass. Gate on that code, never through a pipe.
+- `python3 .claude/skills/ship-gated/scripts/check_public_leaks.py`: always, and last, because it is the final check before anything is pushed. It fetches the base, then scans every outgoing commit, the working tree and untracked files for a secret or a private value (see the subsection below). Exit 0 is clean; 1 is a finding, a file too large to scan, or a machine without the private-name check; 2 is that it could not run, which is never a pass. Gate on that code, never through a pipe.
 
 ### A red gate stops the ship
 
@@ -76,7 +78,7 @@ What it still cannot catch, so a clean run is necessary and not sufficient:
 - A secret that fits none of the shapes above, such as one base64-wrapped or split across two string literals.
 - The inside of a screenshot or an archive (the `NOT SCANNED` lines).
 - An email written out in words (`name at domain dot com`), and an internal ticket key on its own.
-- An annotated tag's message. /ship does not push tags; push one only after reading its message.
+- An annotated tag's message. /ship-gated does not push tags; push one only after reading its message.
 - Where a relative symlink that leaves the repository (a `NOTE` line) points: its text passes every rule, but only a person can confirm the place it names is public.
 - A leak already public on `develop`, `production` or another pushed branch. Removing one needs the owner, since it means rewriting history.
 
@@ -225,7 +227,7 @@ It will:
 2. Show the file list before committing
 3. Stage specific files (never `git add -A`)
 4. Commit with a descriptive message (why, not what)
-5. Run the public-leak scan, `python3 .claude/skills/ship/scripts/check_public_leaks.py`, and stop on any exit code but 0
+5. Run the public-leak scan, `python3 .claude/skills/ship-gated/scripts/check_public_leaks.py`, and stop on any exit code but 0
 6. Push to origin
 
 Additional context to pass to git-sync:

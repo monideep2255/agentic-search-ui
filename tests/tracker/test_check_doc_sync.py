@@ -5,7 +5,7 @@ queries, the board plan, the Factory brief, the handoff and the registry with
 each other. It exists because cards 44 and 47 stayed in To do after they
 merged on 2026-10-06, while every per-file check stayed green. The product
 owner chose that it runs at every `/phase-checkpoint` and before every push in
-`/ship`, and blocks the push on a finding.
+`/ship-gated`, and blocks the push on a finding.
 
 What this file pins down:
 

@@ -1,6 +1,6 @@
 ---
 name: phase-checkpoint
-description: "Sync planning, build, and UI-fix-loop documents at a phase boundary: reads new DECISIONS.md rows, then rewrites HANDOFF.md and refreshes PROGRESS.md. Run before /ship. Unlike /ship, it updates artifacts and never touches git."
+description: "Sync planning, build, and UI-fix-loop documents at a phase boundary: reads new DECISIONS.md rows, then rewrites HANDOFF.md and refreshes PROGRESS.md. Run before /ship-gated. Unlike /ship-gated, it updates artifacts and never touches git."
 scope: project
 depends_on:
   - tracker/Living_documents.md
@@ -16,12 +16,12 @@ depends_on:
 depended_by:
   - CLAUDE.md
   - AGENTS.md
-  - .claude/skills/ship/SKILL.md
+  - .claude/skills/ship-gated/SKILL.md
 ---
 
 # /phase-checkpoint - sync planning or build docs at a phase boundary
 
-Purpose: bring the relevant documentation into a consistent state at a phase boundary, so a fresh session can resume with zero loss. User-invoked only. Does not commit or push (that is `/ship`). Runs at the end of:
+Purpose: bring the relevant documentation into a consistent state at a phase boundary, so a fresh session can resume with zero loss. User-invoked only. Does not commit or push (that is `/ship-gated`). Runs at the end of:
 
 - A sub-phase or a full planning phase.
 - A merged build phase.
@@ -131,7 +131,7 @@ A planned edit that conflicts with a product-owner decision, at this step or any
 
 ### Step 1b: LEARNINGS.md (all modes)
 
-`LEARNINGS.md` was written by neither this skill nor `/ship`, so the session's lessons were reaching it only when someone remembered to log them by hand. This step closes that gap.
+`LEARNINGS.md` was written by neither this skill nor `/ship-gated`, so the session's lessons were reaching it only when someone remembered to log them by hand. This step closes that gap.
 
 - Scan the session for failures that took more than a couple of minutes, wrong assumptions that cost rework, or fixes whose reason is not obvious from the code.
 - For each one not yet in LEARNINGS.md, append a row in the `learnings` skill's shape: Date, Applies to, What broke, then a `<details><summary>what was tried</summary>` block and a `<details><summary>what fixed it</summary>` block.
@@ -256,7 +256,7 @@ A nonzero exit from either blocks the checkpoint: fix the document the script na
 
 - Append-only for DECISIONS.md and session docs. Never delete or rewrite existing content.
 - Follow writing-style.md (no em dashes, sentence case headings, no bold, no walls of text, ToC and status kept current, file naming conventions).
-- Do not commit or push. Hand off to `/ship` for that.
+- Do not commit or push. Hand off to `/ship-gated` for that.
 - If a required input is missing (which mode, which phase or build phase, or sub-phase versus phase-end), ask before writing.
 - Never write a section the registry does not list for that document, and never restore one a red `--shape` says is gone. Both are decisions, and Step 0 says what to do with a decision.
 - Never invent a build phase in UI-fix-loop mode. There is no merged phase and no PR number; a checkpoint that writes one into Plan.md or the board makes both claim a phase Section 25 does not contain.
@@ -292,4 +292,4 @@ Before declaring the checkpoint done, verify:
 
 ## Output
 
-Report: which mode ran, what Step 0 found (rows read, registry rows changed, any stop), which artifacts were created or updated (with paths), the DECISIONS.md and LEARNINGS.md rows appended this session, (build-phase mode) which build phase just closed and which is next, and (UI-fix-loop mode) which fix items changed state and what `HANDOFF.md` now names as the next action. Suggest running `/ship` next to commit and push.
+Report: which mode ran, what Step 0 found (rows read, registry rows changed, any stop), which artifacts were created or updated (with paths), the DECISIONS.md and LEARNINGS.md rows appended this session, (build-phase mode) which build phase just closed and which is next, and (UI-fix-loop mode) which fix items changed state and what `HANDOFF.md` now names as the next action. Suggest running `/ship-gated` next to commit and push.

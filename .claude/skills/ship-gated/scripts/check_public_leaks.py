@@ -2,7 +2,7 @@
 """check_public_leaks.py - stop a push that would publish a secret or a private value.
 
 This repository is public. Anything a push carries is world-readable and
-effectively permanent, so /ship runs this scan last, before anything is pushed.
+effectively permanent, so /ship-gated runs this scan last, before anything is pushed.
 Stdlib only. It never prints a matched value, a line of content, or another
 tool's raw output: only a location, a category and a mask (first character and
 length).
@@ -60,7 +60,7 @@ What it looks for, one category name each:
 
 Author and committer DISPLAY NAMES are not scanned: the owner's name is public,
 and a list of other names cannot live in a public file. Annotated tag messages
-are not scanned either, since /ship does not push tags.
+are not scanned either, since /ship-gated does not push tags.
 
 A line carrying `local-refs: allow` is exempt from the private-value categories
 on that physical line only, whatever its line endings. It never exempts a

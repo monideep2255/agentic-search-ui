@@ -43,7 +43,7 @@ How to start a session:
 2. Run `git status --short` and `git worktree list`.
 3. Read `testing/Retest_product_owner.md` and the board's To do column.
 
-Overnight, follow `.claude/skills/overnight-development/SKILL.md`. At the end, run `/phase-checkpoint`, then `/ship`.
+Overnight, follow `.claude/skills/overnight-development/SKILL.md`. At the end, run `/phase-checkpoint`, then `/ship-gated`.
 
 ## Where the facts live
 
